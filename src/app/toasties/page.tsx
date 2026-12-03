@@ -1,19 +1,14 @@
 "use client";
-import ConfirmAlert from "@/components/Feedback/ConfirmAlert";
 import GradientBanner from "@/components/GradientBanner";
 import RoomMenu from "@/components/RoomMenu";
-import SuccessAlert from "@/components/Feedback/SuccessAlert";
 import { ToastContext } from "@/context/ToastContext";
-import { addRoom, endToast } from "@/utilities/toastiesActions";
+import { endToast } from "@/utilities/toastiesActions";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { use, useState } from "react";
 import AdminConfirm from "@/components/Feedback/AdminConfirm";
 
 const ToastiesHome = () => {
-  const [loading, setLoading] = useState<boolean>(false);
-  const [roomSuccessOpen, setRoomSuccessOpen] = useState<boolean>(false);
   const { toast, setToast } = use(ToastContext);
-  const [roomCount, setRoomCount] = useState(toast?.rooms);
   const [confirmEndOpen, setConfirmEndOpen] = useState<boolean>(false);
   const confirmEndMessage = `Are you sure you're ready to end ${toast?.name}? Toasts cannot be restarted, so if more edits are needed, you'll need to get The Hoove involved.`;
 
@@ -30,18 +25,18 @@ const ToastiesHome = () => {
     return true;
   };
 
-  const handleAddRoom = async () => {
-    setLoading(true);
-    const newRoom = await addRoom();
-    if (typeof newRoom !== "number") {
-      setLoading(false);
-      return;
-    }
-    if (toast) toast.rooms = newRoom;
-    setRoomCount(newRoom);
-    setLoading(false);
-    setRoomSuccessOpen(true);
-  };
+  // const handleAddRoom = async () => {
+  //   setLoading(true);
+  //   const newRoom = await addRoom();
+  //   if (typeof newRoom !== "number") {
+  //     setLoading(false);
+  //     return;
+  //   }
+  //   if (toast) toast.rooms = newRoom;
+  //   setRoomCount(newRoom);
+  //   setLoading(false);
+  //   setRoomSuccessOpen(true);
+  // };
 
   return toast ? (
     // <Stack
@@ -77,15 +72,6 @@ const ToastiesHome = () => {
             />
           </Stack>
           <Button
-            loading={loading}
-            variant="outlined"
-            color="secondary"
-            onClick={handleAddRoom}
-            sx={{ margin: 1 }}
-          >
-            Add Room
-          </Button>
-          <Button
             variant="outlined"
             color="error"
             onClick={() => setConfirmEndOpen(true)}
@@ -94,9 +80,6 @@ const ToastiesHome = () => {
           </Button>
         </Stack>
       </Box>
-      <SuccessAlert open={roomSuccessOpen} setOpen={setRoomSuccessOpen}>
-        Successfully added room {roomCount}.
-      </SuccessAlert>
       <AdminConfirm
         open={confirmEndOpen}
         message={confirmEndMessage}

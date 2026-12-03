@@ -92,9 +92,6 @@ const Home = () => {
           (PANTRY). For any questions or issues with this product, please
           contact Will Hoover - williamhoover36@gmail.com.
         </Typography>
-        <Typography variant="h3" align="center" sx={{ marginTop: "3vh" }}>
-          Getting Started
-        </Typography>
       </Box>
     </Stack>
   );

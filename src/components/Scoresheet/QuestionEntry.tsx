@@ -1,6 +1,6 @@
 "use client";
 import { Buzz } from "@/utilities/types";
-import { IconButton, Stack, Typography } from "@mui/material";
+import { IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import { useState } from "react";
 import BuzzEntry from "./BuzzEntry";
 import BuzzValue from "./BuzzValue";
@@ -61,14 +61,19 @@ const QuestionEntry = ({
           />
         )}
       </Stack>
-      <Stack>
-        <IconButton onClick={() => setActive(true)}>
-          <EditIcon />
-        </IconButton>
-        <IconButton onClick={handleDelete}>
-          <DeleteIcon />
-        </IconButton>
-      </Stack>
+      {!active && (
+        <Stack>
+          <Tooltip title="Edit Question">
+            <IconButton onClick={() => setActive(true)} >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+        <Tooltip title="Delete Question">
+          <IconButton onClick={handleDelete} >
+            <DeleteIcon />
+          </IconButton>
+        </Tooltip>
+      </Stack>)}
     </Stack>
   );
 };
