@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffddb6;
+  --background: #f9e8d2;
   --foreground: #171717;
 }
 
@@ -32,4 +32,13 @@ body {
 .pageheader {
   margin-bottom: 4vh;
   background-color: lightblue;
+}
+
+.bannerTitle {
+  font-weight: 400;
+  color: white;
+}
+
+.errorText {
+  color: red;
 }
