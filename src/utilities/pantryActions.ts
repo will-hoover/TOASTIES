@@ -1,11 +1,12 @@
 import axios from "axios";
 import { Statsheet, Toast, Player, PlayerDetails, AdminRequest } from "./types";
+import { base_url } from "./toastiesActions";
 
-const base_url = "http://localhost:8000/pantry"; // Default host for API
+const pantry_url = `${base_url}/pantry`;
 
 export const addPlayer = async (player: PlayerDetails) => {
   const response = await axios
-    .post(`${base_url}/player`, player)
+    .post(`${pantry_url}/player`, player)
     .catch((reason) => {
       console.log(`an error occured: ${reason}`);
       return;
@@ -15,8 +16,8 @@ export const addPlayer = async (player: PlayerDetails) => {
 
 export const getPlayers = async (since?: number) => {
   const url = since
-    ? `${base_url}/players?since=${since}`
-    : `${base_url}/players`;
+    ? `${pantry_url}/players?since=${since}`
+    : `${pantry_url}/players`;
   const response = await axios.get(url).catch((reason) => {
     console.log(`an error occured: ${reason}`);
     return;
@@ -25,7 +26,7 @@ export const getPlayers = async (since?: number) => {
 };
 
 export const getToasts = async () => {
-  const response = await axios.get(`${base_url}/toasts`).catch((reason) => {
+  const response = await axios.get(`${pantry_url}/toasts`).catch((reason) => {
     console.log(`an error occured: ${reason}`);
     return;
   });
@@ -34,7 +35,7 @@ export const getToasts = async () => {
 
 export const getStatsByToast = async (toast: string) => {
   const response = await axios
-    .get(`${base_url}/stats/${toast}`)
+    .get(`${pantry_url}/stats/${toast}`)
     .catch((reason) => {
       console.log(`an error occured: ${reason}`);
       return;
@@ -43,7 +44,7 @@ export const getStatsByToast = async (toast: string) => {
 };
 
 export const getAllStats = async () => {
-  const response = await axios.get(`${base_url}/stats`).catch((reason) => {
+  const response = await axios.get(`${pantry_url}/stats`).catch((reason) => {
     console.log(`an error occured: ${reason}`);
     return;
   });
@@ -52,7 +53,7 @@ export const getAllStats = async () => {
 
 export const enablePlayerCreation = async (request: AdminRequest<null>) => {
   const response = await axios
-    .post(`${base_url}/pc_enable`, request)
+    .post(`${pantry_url}/pc_enable`, request)
     .catch((reason) => {
       console.log(`an error occured: ${reason}`);
       return;
@@ -61,7 +62,7 @@ export const enablePlayerCreation = async (request: AdminRequest<null>) => {
 };
 
 export const checkPlayerCreation = async () => {
-  const response = await axios.get(`${base_url}/pc_enabled`).catch((reason) => {
+  const response = await axios.get(`${pantry_url}/pc_enabled`).catch((reason) => {
     console.log(`an error occured: ${reason}`);
     return;
   });
