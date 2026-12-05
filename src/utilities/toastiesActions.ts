@@ -7,7 +7,7 @@ import {
   ToastDetails,
 } from "./types";
 
-export const base_url = process.env.BASE_URL || "http://localhost:8000";
+export const base_url = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:8000";
 
 export async function startToast(toast: AdminRequest<ToastDetails>) {
   const response = await axios
